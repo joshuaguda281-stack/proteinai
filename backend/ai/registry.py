@@ -1,0 +1,60 @@
+"""Capability registry. A capability is a registered unit of intelligence (architecture.md section 4.4)."""
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Capability:
+    id: str
+    description: str
+    prompt_version: str
+    allow_anonymous: bool = True
+    policies: tuple[str, ...] = field(default_factory=tuple)
+
+
+_REGISTRY: dict[str, Capability] = {}
+
+
+def register(capability: Capability) -> Capability:
+    if capability.id in _REGISTRY:
+        raise ValueError(f"Capability already registered: {capability.id}")
+    _REGISTRY[capability.id] = capability
+    return capability
+
+
+def get(capability_id: str) -> Capability:
+    try:
+        return _REGISTRY[capability_id]
+    except KeyError:
+        raise KeyError(f"Unknown capability: {capability_id}") from None
+
+
+def all_capabilities() -> list[Capability]:
+    return sorted(_REGISTRY.values(), key=lambda c: c.id)
+
+
+# The two capabilities that exist today. Their behaviour is unchanged from before Phase 1.
+PROTEIN_IDENTIFY = register(Capability(
+    id="protein.identify",
+    description="Identify an alternative protein and screen for visible concerns from an image, a description, or both.",
+    prompt_version="vision@1",
+    policies=("no_diagnosis", "regulated_content_blocked"),
+))
+GUIDE_ANSWER = register(Capability(
+    id="guide.answer",
+    description="Practical production guidance for African alternative-protein farmers.",
+    prompt_version="guide@1",
+    policies=("regulated_content_blocked",),
+))
+
+CONSUMER_NUTRITION = register(Capability(
+    id="consumer.nutrition",
+    description="Approximate nutrition, amino-acid notes and benefits for a protein source, clearly labelled as an estimate.",
+    prompt_version="nutrition@1",
+    policies=("no_health_claims", "estimate_labelled"),
+))
+CONSUMER_RECIPE = register(Capability(
+    id="consumer.recipe",
+    description="A simple, safe recipe for a protein source, with allergen and food-safety notes.",
+    prompt_version="recipe@1",
+    policies=("no_health_claims", "safety_notes_required"),
+))

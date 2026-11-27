@@ -1,0 +1,380 @@
+[
+ {
+  "slug": "black-soldier-fly-larvae",
+  "category": "insect",
+  "common_name": "Black soldier fly larvae",
+  "scientific_name": "Hermetia illucens",
+  "keywords": null
+ },
+ {
+  "slug": "mealworms",
+  "category": "insect",
+  "common_name": "Mealworms",
+  "scientific_name": "Tenebrio molitor",
+  "keywords": null
+ },
+ {
+  "slug": "superworms",
+  "category": "insect",
+  "common_name": "Superworms",
+  "scientific_name": "Zophobas morio",
+  "keywords": null
+ },
+ {
+  "slug": "house-crickets",
+  "category": "insect",
+  "common_name": "House crickets",
+  "scientific_name": "Acheta domesticus",
+  "keywords": "cricket"
+ },
+ {
+  "slug": "field-crickets",
+  "category": "insect",
+  "common_name": "Field crickets",
+  "scientific_name": "Gryllus bimaculatus",
+  "keywords": "cricket"
+ },
+ {
+  "slug": "edible-grasshoppers",
+  "category": "insect",
+  "common_name": "Edible grasshoppers",
+  "scientific_name": "Ruspolia differens",
+  "keywords": "nsenene locust"
+ },
+ {
+  "slug": "migratory-locusts",
+  "category": "insect",
+  "common_name": "Migratory locusts",
+  "scientific_name": "Locusta migratoria",
+  "keywords": "grasshopper"
+ },
+ {
+  "slug": "edible-termites",
+  "category": "insect",
+  "common_name": "Edible termites",
+  "scientific_name": "Macrotermes spp.",
+  "keywords": "alates"
+ },
+ {
+  "slug": "mopane-worms",
+  "category": "insect",
+  "common_name": "Mopane worms",
+  "scientific_name": "Gonimbrasia belina",
+  "keywords": "caterpillar masonja"
+ },
+ {
+  "slug": "palm-weevil-larvae",
+  "category": "insect",
+  "common_name": "Palm weevil larvae",
+  "scientific_name": "Rhynchophorus phoenicis",
+  "keywords": "grub"
+ },
+ {
+  "slug": "silkworm-pupae",
+  "category": "insect",
+  "common_name": "Silkworm pupae",
+  "scientific_name": "Bombyx mori",
+  "keywords": null
+ },
+ {
+  "slug": "insect-meal-or-flour",
+  "category": "insect",
+  "common_name": "Insect meal or flour",
+  "scientific_name": null,
+  "keywords": "powder processed"
+ },
+ {
+  "slug": "soybeans",
+  "category": "legume",
+  "common_name": "Soybeans",
+  "scientific_name": "Glycine max",
+  "keywords": "soya"
+ },
+ {
+  "slug": "cowpeas",
+  "category": "legume",
+  "common_name": "Cowpeas",
+  "scientific_name": "Vigna unguiculata",
+  "keywords": "black-eyed"
+ },
+ {
+  "slug": "common-beans",
+  "category": "legume",
+  "common_name": "Common beans",
+  "scientific_name": "Phaseolus vulgaris",
+  "keywords": null
+ },
+ {
+  "slug": "pigeon-peas",
+  "category": "legume",
+  "common_name": "Pigeon peas",
+  "scientific_name": "Cajanus cajan",
+  "keywords": null
+ },
+ {
+  "slug": "groundnuts",
+  "category": "legume",
+  "common_name": "Groundnuts",
+  "scientific_name": "Arachis hypogaea",
+  "keywords": "peanuts"
+ },
+ {
+  "slug": "bambara-groundnuts",
+  "category": "legume",
+  "common_name": "Bambara groundnuts",
+  "scientific_name": "Vigna subterranea",
+  "keywords": null
+ },
+ {
+  "slug": "chickpeas",
+  "category": "legume",
+  "common_name": "Chickpeas",
+  "scientific_name": "Cicer arietinum",
+  "keywords": null
+ },
+ {
+  "slug": "lentils",
+  "category": "legume",
+  "common_name": "Lentils",
+  "scientific_name": "Lens culinaris",
+  "keywords": null
+ },
+ {
+  "slug": "faba-beans",
+  "category": "legume",
+  "common_name": "Faba beans",
+  "scientific_name": "Vicia faba",
+  "keywords": "broad beans"
+ },
+ {
+  "slug": "green-grams",
+  "category": "legume",
+  "common_name": "Green grams",
+  "scientific_name": "Vigna radiata",
+  "keywords": "mung beans ndengu"
+ },
+ {
+  "slug": "lupin",
+  "category": "legume",
+  "common_name": "Lupin",
+  "scientific_name": "Lupinus spp.",
+  "keywords": null
+ },
+ {
+  "slug": "lablab-beans",
+  "category": "legume",
+  "common_name": "Lablab beans",
+  "scientific_name": "Lablab purpureus",
+  "keywords": null
+ },
+ {
+  "slug": "tofu",
+  "category": "plant_protein",
+  "common_name": "Tofu",
+  "scientific_name": null,
+  "keywords": "soy curd"
+ },
+ {
+  "slug": "textured-vegetable-protein",
+  "category": "plant_protein",
+  "common_name": "Textured vegetable protein",
+  "scientific_name": null,
+  "keywords": "tvp soy mince"
+ },
+ {
+  "slug": "pea-protein",
+  "category": "plant_protein",
+  "common_name": "Pea protein",
+  "scientific_name": null,
+  "keywords": "isolate concentrate"
+ },
+ {
+  "slug": "seitan",
+  "category": "plant_protein",
+  "common_name": "Seitan",
+  "scientific_name": null,
+  "keywords": "wheat gluten"
+ },
+ {
+  "slug": "sunflower-seed-cake",
+  "category": "plant_protein",
+  "common_name": "Sunflower seed cake",
+  "scientific_name": null,
+  "keywords": "press cake"
+ },
+ {
+  "slug": "moringa-leaf-protein",
+  "category": "plant_protein",
+  "common_name": "Moringa leaf protein",
+  "scientific_name": "Moringa oleifera",
+  "keywords": null
+ },
+ {
+  "slug": "amaranth-grain",
+  "category": "plant_protein",
+  "common_name": "Amaranth grain",
+  "scientific_name": "Amaranthus spp.",
+  "keywords": null
+ },
+ {
+  "slug": "quinoa",
+  "category": "plant_protein",
+  "common_name": "Quinoa",
+  "scientific_name": "Chenopodium quinoa",
+  "keywords": null
+ },
+ {
+  "slug": "hemp-seed",
+  "category": "plant_protein",
+  "common_name": "Hemp seed",
+  "scientific_name": "Cannabis sativa",
+  "keywords": "hemp"
+ },
+ {
+  "slug": "sorghum-and-millet-protein",
+  "category": "plant_protein",
+  "common_name": "Sorghum and millet protein",
+  "scientific_name": null,
+  "keywords": "cereal"
+ },
+ {
+  "slug": "oyster-mushrooms",
+  "category": "fungi",
+  "common_name": "Oyster mushrooms",
+  "scientific_name": "Pleurotus ostreatus",
+  "keywords": null
+ },
+ {
+  "slug": "button-mushrooms",
+  "category": "fungi",
+  "common_name": "Button mushrooms",
+  "scientific_name": "Agaricus bisporus",
+  "keywords": null
+ },
+ {
+  "slug": "shiitake-mushrooms",
+  "category": "fungi",
+  "common_name": "Shiitake mushrooms",
+  "scientific_name": "Lentinula edodes",
+  "keywords": null
+ },
+ {
+  "slug": "termite-mushrooms",
+  "category": "fungi",
+  "common_name": "Termite mushrooms",
+  "scientific_name": "Termitomyces spp.",
+  "keywords": null
+ },
+ {
+  "slug": "tempeh",
+  "category": "fungi",
+  "common_name": "Tempeh",
+  "scientific_name": null,
+  "keywords": "fermented soybean rhizopus"
+ },
+ {
+  "slug": "mycoprotein",
+  "category": "fungi",
+  "common_name": "Mycoprotein",
+  "scientific_name": null,
+  "keywords": "fusarium"
+ },
+ {
+  "slug": "mycelium-based-product",
+  "category": "fungi",
+  "common_name": "Mycelium-based product",
+  "scientific_name": null,
+  "keywords": "mycelium biomass"
+ },
+ {
+  "slug": "mushroom-spawn-or-substrate",
+  "category": "fungi",
+  "common_name": "Mushroom spawn or substrate",
+  "scientific_name": null,
+  "keywords": "spawn compost"
+ },
+ {
+  "slug": "spirulina",
+  "category": "algae",
+  "common_name": "Spirulina",
+  "scientific_name": "Arthrospira platensis",
+  "keywords": "blue-green cyanobacteria"
+ },
+ {
+  "slug": "chlorella",
+  "category": "algae",
+  "common_name": "Chlorella",
+  "scientific_name": "Chlorella vulgaris",
+  "keywords": null
+ },
+ {
+  "slug": "seaweed",
+  "category": "algae",
+  "common_name": "Seaweed",
+  "scientific_name": null,
+  "keywords": "kelp nori macroalgae"
+ },
+ {
+  "slug": "euglena",
+  "category": "algae",
+  "common_name": "Euglena",
+  "scientific_name": "Euglena gracilis",
+  "keywords": null
+ },
+ {
+  "slug": "microalgae-culture",
+  "category": "algae",
+  "common_name": "Microalgae culture",
+  "scientific_name": null,
+  "keywords": "pond photobioreactor"
+ },
+ {
+  "slug": "duckweed",
+  "category": "emerging",
+  "common_name": "Duckweed",
+  "scientific_name": "Lemna spp.",
+  "keywords": "water lentil"
+ },
+ {
+  "slug": "leaf-protein-concentrate",
+  "category": "emerging",
+  "common_name": "Leaf protein concentrate",
+  "scientific_name": null,
+  "keywords": "lpc"
+ },
+ {
+  "slug": "single-cell-protein",
+  "category": "emerging",
+  "common_name": "Single-cell protein",
+  "scientific_name": null,
+  "keywords": "scp bacterial yeast biomass"
+ },
+ {
+  "slug": "precision-fermentation-protein",
+  "category": "emerging",
+  "common_name": "Precision-fermentation protein",
+  "scientific_name": null,
+  "keywords": "recombinant"
+ },
+ {
+  "slug": "cultivated-cell-based-meat",
+  "category": "emerging",
+  "common_name": "Cultivated (cell-based) meat",
+  "scientific_name": null,
+  "keywords": "lab grown"
+ },
+ {
+  "slug": "yeast-protein",
+  "category": "emerging",
+  "common_name": "Yeast protein",
+  "scientific_name": null,
+  "keywords": "saccharomyces"
+ },
+ {
+  "slug": "aquaponics-fish-feed-protein",
+  "category": "emerging",
+  "common_name": "Aquaponics fish feed protein",
+  "scientific_name": null,
+  "keywords": "tilapia"
+ }
+]

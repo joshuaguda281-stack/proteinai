@@ -1,72 +1,170 @@
-# ProteinAI MVP — Hack the Fork
+# ProteinAI
 
-A working MVP with:
-- React + Vite frontend
-- FastAPI backend
-- Amazon Bedrock Converse API
-- Image-based alternative-protein identification and visual quality screening
-- Context-aware farmer guidance
+AI-assisted alternative-protein intelligence for African producers and consumers.
+React + Vite frontend, FastAPI backend, Amazon Bedrock (Converse API), SQLite for the local MVP.
 
-## Architecture
+The full design, data model and roadmap are in **[architecture.md](architecture.md)**. This file is for running the project.
 
-Browser (React) → FastAPI → Boto3 → Amazon Bedrock Runtime (Nova Premier)
+## What works today
 
-The image is validated and resized in the API, then sent as image bytes to Bedrock. This MVP does not persist uploaded images.
+- **Protein analysis** from a photo, a written description, or both. Custom protein names are always accepted.
+  Visual observations are kept separate from user reports and from AI suggestions. It is a screening aid, not a diagnosis.
+- **Farmer Guide**: practical production guidance. Pesticide and fertiliser doses are withheld until verified sources exist.
+- **Accounts (optional)**: register as a farmer or consumer, sign in, keep farm details (for example a 20-acre farm in Kisumu).
+  The analysis tools and the Farmer Guide still work without an account.
+- **Consumer portal (Shop)**: browse farmers' listings. Each product page shows its source (farmer, farm, county, lot code),
+  protein information, nutritional benefits, an AI recipe, and a way to message the farmer. Messages go through the platform,
+  so email and phone stay private unless the farmer chooses to share an email.
+- **Dashboards**: farmers manage listings and see enquiries. Consumers see their conversations. Both link to the analysis tools.
+- **Trust labels** on every AI answer: verified, seen in the photo, reported by you, calculated, AI suggestion, demo.
+- **Reference data**: Kenya, its 47 counties, units, a starter protein list, and starter production profiles (structure only).
 
-## 1. Backend
+Anything not listed here is planned, not built. See architecture.md section 15.
 
-From the project root, activate the existing virtual environment and install dependencies:
+## Architecture in one picture
 
-```bash
-source .venv/bin/activate
-pip install -r backend/requirements.txt
+```
+Browser (React)  ->  FastAPI  ->  Amazon Bedrock (existing, pay per call)
+                        |
+                        +-> SQLite file (data/proteinai.db), PostgreSQL later
 ```
 
-Run the API:
-
-```bash
-export AWS_REGION=us-east-1
-export BEDROCK_MODEL_ID=us.amazon.nova-premier-v1:0
-uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+```
+backend/
+  main.py            app factory
+  core/              config, database, security, rate limits, errors, migrations
+  integrations/      bedrock.py, auth/ (local now, Cognito later)
+  ai/                prompts, image handling, orchestrator, capabilities, validators, run recorder
+  domains/           identity, geography, catalogue, production, knowledge (tables)
+  api/               legacy.py (original endpoints), v1/ (accounts, farms, reference data, sources)
+  seeds/             reference data
+  migrations/        Alembic
+  tests/
+frontend/src/        components, auth/, i18n/, locales/, styles/
 ```
 
-API docs: http://localhost:8000/docs
+## Run it locally
 
-## 2. Frontend
-
-Open a second terminal:
+Requires Python 3.11+ and Node 20+. No AWS resources are created. Bedrock uses your existing AWS credentials.
 
 ```bash
-cd ~/proteinai/frontend
-npm install
-npm run dev -- --host 0.0.0.0
+# 1. Backend
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt
+export AWS_REGION=us-east-1                      # the model ID default is in backend/core/config.py
+.venv/bin/uvicorn backend.main:app --host 0.0.0.0 --port 8010
+
+# 2. Frontend (served by the backend from frontend/dist)
+cd frontend && npm ci && npm run build
 ```
 
-Open the forwarded/preview port 5173 in the workshop VS Code environment.
+On first start the app creates `data/proteinai.db`, applies migrations and loads the reference data.
+API docs: `http://localhost:8010/docs`.
 
-## 3. AWS requirements
+For frontend development with hot reload: `cd frontend && npm run dev` (proxies `/api` to port 8000).
 
-The workshop's attached role must be allowed to invoke the selected Bedrock inference profile/model using `bedrock:InvokeModel`. Do not create or paste long-lived AWS access keys. The app uses the workshop's existing AWS credential chain.
+> **Note:** `frontend/node_modules` must be installed on the machine that builds (`npm ci`). Binaries from another
+> CPU type (for example ARM) will not run on x86.
 
-Default model:
-`us.amazon.nova-premier-v1:0`
+## Configuration (environment variables)
 
-The model ID is configurable with `BEDROCK_MODEL_ID`. If the workshop facilitator provides a different approved vision model/profile, set that value in the backend terminal before starting the API.
+| Variable | Default | Purpose |
+|---|---|---|
+| `AWS_REGION` | `us-east-1` | Bedrock region |
+| `BEDROCK_MODEL_ID` | `us.amazon.nova-pro-v1:0` | Model used for all AI calls |
+| `APP_ENV` | `development` | `production` makes the app refuse to start without `JWT_SECRET` and sets the `Secure` cookie flag |
+| `JWT_SECRET` | (none) | Signing key, at least 32 characters. **Required in production.** In development a temporary key is generated, so sign-ins end on restart. |
+| `DATABASE_URL` | `sqlite:///data/proteinai.db` | Database. PostgreSQL URL later. |
+| `AUTO_MIGRATE` | `true` in development | Apply migrations and seed data at start-up |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed browser origins (cookies are used, so keep this list tight) |
+| `RATE_LIMIT_ENABLED` | `true` | Per-client request limits |
+| `AI_LIMIT_ANON_PER_MIN` / `_PER_DAY` | 30 / 300 | AI endpoints, not signed in |
+| `AI_LIMIT_USER_PER_MIN` / `_PER_DAY` | 60 / 1000 | AI endpoints, signed in |
+| `AUTH_LIMIT_PER_MIN` | 30 | Sign-in and registration only (refresh and logout are not limited) |
+| `TRUST_PROXY_HEADERS` | `false` | Read the client address from `X-Forwarded-For`. Turn on **only** behind a proxy you control, otherwise clients can fake it. |
+| `ACCESS_TOKEN_MINUTES` / `REFRESH_TOKEN_DAYS` | 15 / 30 | Session lengths |
+| `LOGIN_MAX_FAILURES` / `LOGIN_LOCK_MINUTES` | 5 / 15 | Account lockout |
 
-## 4. API endpoints
+Never commit secrets. `.env` files are ignored by git.
+
+## Database
+
+```bash
+.venv/bin/python -m backend.cli init-db                                   # migrate and load reference data
+PROTEINAI_PASSWORD='a long passphrase' .venv/bin/python -m backend.cli create-user --email you@example.com --role reviewer
+.venv/bin/alembic -c alembic.ini upgrade head                              # migrations only
+.venv/bin/alembic -c alembic.ini revision --autogenerate -m "describe change"
+```
+
+`reviewer` and `admin` accounts cannot be created through the public API, only with the command above.
+
+**Backup** (safe while the app runs):
+
+```bash
+.venv/bin/python -c "import sqlite3; s=sqlite3.connect('data/proteinai.db'); d=sqlite3.connect('backup.db'); s.backup(d); d.close(); s.close()"
+```
+
+Encrypt backups before they leave the machine. `data/` is git-ignored.
+
+**Moving to PostgreSQL later** (not yet tested against PostgreSQL):
+
+1. Install a PostgreSQL driver and set `DATABASE_URL=postgresql+psycopg://user:pass@host/dbname`.
+2. Run `python -m backend.cli init-db` to create the schema from the same migrations.
+3. Copy existing data once (for example with a small script or pgloader).
+4. Run `pytest` against a PostgreSQL database before relying on it. The schema avoids SQLite-only features
+   (UUID keys, UTC timestamps, generic JSON, named constraints), but this has not been proven yet.
+
+## Tests
+
+```bash
+.venv/bin/pip install -r backend/requirements-dev.txt
+.venv/bin/python -m pytest                       # backend: Bedrock is always mocked, no AWS calls
+cd frontend && npm test                          # frontend logic and rendering
+```
+
+`backend/tests/test_prompt_pins.py` pins the exact wording of the scientific prompts. If it fails, a prompt changed.
+Change a prompt deliberately by updating its hash in the same commit and explaining why.
+
+## API
+
+Original endpoints (unchanged request fields; responses only gained fields):
 
 - `GET /api/health`
-- `POST /api/analyze-image` — multipart fields: `image`, optional `protein_context`, optional `location_context`
-- `POST /api/farmer-guidance` — multipart fields: `question`, optional `protein_type`, `location`, `production_stage`
+- `POST /api/analyze` multipart: optional `image`, `description`, `protein_context`, `location_context`
+- `POST /api/analyze-image` multipart: `image`, optional `protein_context`, `location_context`, `description`
+- `POST /api/farmer-guidance` multipart: `question`, optional `protein_type`, `location`, `production_stage`
+
+New under `/api/v1` (interactive docs at `/docs`): `auth/register|login|refresh|logout|me`, `farmers/me`, `farms`,
+`countries`, `regions`, `units`, `currencies`, `proteins`, `production-profiles`, `sources`, `listings`,
+`listings/{id}/enquiries`, `enquiries`, `dashboard`, `proteins/{slug}/nutrition`, `ai/consumer/nutrition`, `ai/consumer/recipe`.
+
+AI responses include `run_id`, `capability`, `claims` (each with a trust label), `evidence` and `flags`.
+
+## Nutrition values: estimates and verified values
+
+By default a protein's nutrition comes from the AI as a **labelled estimate** (a range, with the weight basis stated, for example
+"47 to 60% of dry weight"). It is stored once and reused. It is never shown as a measured value.
+
+A **verified** value needs a source from the registry and two people:
+
+1. A reviewer or admin adds the source: `POST /api/v1/sources`, and a second reviewer approves it (`PATCH /api/v1/sources/{id}` with `{"status":"approved"}`).
+2. A reviewer enters the value: `POST /api/v1/proteins/{slug}/nutrition` with `source_id`, `basis` and `protein_percent`.
+3. A different reviewer approves it: `PATCH /api/v1/nutrition/{id}/approve`.
+
+Consumers then see the verified value with its source, in place of the estimate. Reviewer accounts are created with the CLI.
+
+## Security notes
+
+- Passwords: Argon2id. Access tokens are short-lived and kept in memory. The refresh token is an HttpOnly,
+  SameSite=Strict cookie, stored hashed, rotated on every use, and revoked as a family if an old one is replayed.
+- Sign-in failures give one message whether or not the account exists. Accounts lock after repeated failures.
+- A farmer can only see and change their own farms. Another user's farm looks like a missing one.
+- AI calls are rate limited and recorded as metadata only (no prompts, answers or images).
+- Uploaded images are validated, re-encoded, and never stored.
 
 ## Important scientific limitation
 
-ProteinAI Vision is a visual screening aid, not a diagnostic laboratory. It can describe visible signs and suggest possible explanations, but a photograph cannot confirm a pathogen, toxin, food safety, or disease. Use expert and laboratory confirmation for consequential decisions. A lack of visible symptoms does not prove a sample is safe.
-
-## Hackathon next steps
-
-1. Add S3 storage only when the product needs image history or datasets, with explicit retention and access controls.
-2. Add a reviewed African alternative-protein knowledge base and trusted agricultural sources (do not rely on model memory alone for local disease guidance).
-3. Add user accounts and farmer profiles.
-4. Evaluate image predictions against labelled, expert-verified samples before presenting disease detection as validated.
-5. Add monitoring, rate limits, file retention rules and deployment configuration before public launch.
+ProteinAI is a screening aid, not a diagnostic laboratory. A photograph or a description cannot confirm a pathogen,
+toxin, food safety or disease. A lack of visible symptoms does not prove a sample is safe. Use expert and laboratory
+confirmation for consequential decisions. Starter protein names, production profiles and county data are marked
+unreviewed or draft until a reviewer approves them.
