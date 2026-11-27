@@ -71,3 +71,9 @@ FARMER_COST = register(Capability(
     prompt_version="cost@1",
     policies=("no_invented_numbers",),
 ))
+KNOWLEDGE_PROFILE = register(Capability(
+    id="knowledge.profile",
+    description="A field-guide profile of a protein source: varieties, climate, soils or substrate, and advice for a location. From model knowledge, not live web data.",
+    prompt_version="profile@1",
+    policies=("regulated_content_blocked", "no_invented_varieties"),
+))

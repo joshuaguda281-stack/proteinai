@@ -215,7 +215,7 @@ export default function VisionPanel({ location, setLocation }) {
             </div>
           </div>
         ) : result ? (
-          <ResultReport result={result} headingRef={resultHeading} />
+          <ResultReport result={result} headingRef={resultHeading} location={location} proteinName={protein} />
         ) : (
           <div className="state">
             <FlaskConical size={34} aria-hidden="true" />

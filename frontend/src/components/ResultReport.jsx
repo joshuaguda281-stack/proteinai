@@ -1,4 +1,5 @@
 import { ClaimsPanel, EvidenceNotices } from './TrustBadge'
+import ProfileCard from './ProfileCard'
 import {
   Activity,
   CircleAlert,
@@ -76,7 +77,7 @@ function Section({ title, Icon, children, tone }) {
   )
 }
 
-export default function ResultReport({ result, headingRef }) {
+export default function ResultReport({ result, headingRef, location, proteinName }) {
   const analysis = result?.analysis
   if (!analysis) return null
 
@@ -218,6 +219,7 @@ export default function ResultReport({ result, headingRef }) {
         </Section>
       </div>
 
+      <ProfileCard ident={ident} fallbackName={proteinName} location={location} />
       <div className="callout callout-lab">
         <FlaskConical size={20} aria-hidden="true" />
         <div>

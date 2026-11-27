@@ -9,6 +9,9 @@ The full design, data model and roadmap are in **[architecture.md](architecture.
 
 - **Protein analysis** from a photo, a written description, or both. Custom protein names are always accepted.
   Visual observations are kept separate from user reports and from AI suggestions. It is a screening aid, not a diagnosis.
+- **Field guide** (under every analysis, on request): varieties, where the crop does well, soils or growing conditions,
+  recommendations and advice for your location. It is written by AI from general knowledge (no live web search),
+  labelled as such, and doses are withheld.
 - **Farmer Guide**: practical production guidance. Pesticide and fertiliser doses are withheld until verified sources exist.
 - **Accounts (optional)**: register as a farmer or consumer, sign in, keep farm details (for example a 20-acre farm in Kisumu).
   The analysis tools and the Farmer Guide still work without an account.
@@ -140,7 +143,7 @@ Original endpoints (unchanged request fields; responses only gained fields):
 New under `/api/v1` (interactive docs at `/docs`): `auth/register|login|refresh|logout|me`, `farmers/me`, `farms`,
 `countries`, `regions`, `units`, `currencies`, `proteins`, `production-profiles`, `sources`, `listings`,
 `listings/{id}/enquiries`, `enquiries`, `dashboard`, `proteins/{slug}/nutrition`, `ai/consumer/nutrition`, `ai/consumer/recipe`,
-`farm-plans`, `farm-plans/allocate`, `farm-plans/{id}/allocations/{allocation_id}/assumptions`, `ai/farmer/plan`, `ai/farmer/cost`.
+`ai/knowledge/profile`, `farm-plans`, `farm-plans/allocate`, `farm-plans/{id}/allocations/{allocation_id}/assumptions`, `ai/farmer/plan`, `ai/farmer/cost`.
 
 AI responses include `run_id`, `capability`, `claims` (each with a trust label), `evidence` and `flags`.
 
