@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Leaf, LoaderCircle, ShieldAlert, Sprout } from 'lucide-react'
 import ProteinCombobox from './ProteinCombobox'
+import ProfileCard from './ProfileCard'
+import NutritionHealthCard from './NutritionHealthCard'
 import { EvidenceNotices, TrustBadge } from './TrustBadge'
 import { LIMITS, postForm } from '../api'
 
@@ -55,6 +57,7 @@ export default function GuidePanel({ location, setLocation }) {
   }
 
   return (
+    <>
     <div className="split">
       <form className="card form-card" onSubmit={submit} noValidate>
         <h2 className="card-title">
@@ -154,5 +157,13 @@ export default function GuidePanel({ location, setLocation }) {
         )}
       </div>
     </div>
+    {/* Varieties, soils and nutrition for the protein chosen above, without needing a question or a photo. */}
+    <div className="card learn-card">
+      <h2 className="card-title"><Leaf size={22} aria-hidden="true" /> Learn about {proteinType.trim() || 'a protein'}</h2>
+      <p className="muted">Choose the protein type above, then open either guide.</p>
+      <ProfileCard fallbackName={proteinType} location={location} />
+      <NutritionHealthCard fallbackName={proteinType} />
+    </div>
+    </>
   )
 }

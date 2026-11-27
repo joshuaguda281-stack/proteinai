@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { BookOpen, LoaderCircle, ShieldAlert } from 'lucide-react'
 import { TrustBadge } from './TrustBadge'
 import { requestJson } from '../api'
-import { profileRequest, profileSections } from '../profileLogic'
+import { profileRequest, profileSections, varietyDetails } from '../profileLogic'
 
 // An optional extra under the report. It runs only when the user asks, because it is a separate AI call.
 export default function ProfileCard({ ident, fallbackName, location }) {
+  const titleId = useId()
   const request = profileRequest(ident, fallbackName, location)
   const key = request ? `${request.name}|${request.location}` : ''
   const [state, setState] = useState({ key: '', data: null })
@@ -34,8 +35,8 @@ export default function ProfileCard({ ident, fallbackName, location }) {
 
   const profile = data?.profile
   return (
-    <section className="report-section" aria-labelledby="profile-title">
-      <h4 id="profile-title"><BookOpen size={17} aria-hidden="true" /> Field guide: {request.name}</h4>
+    <section className="report-section profile-card" aria-labelledby={titleId}>
+      <h4 id={titleId}><BookOpen size={17} aria-hidden="true" /> Field guide: {request.name}</h4>
       {!profile && (
         <>
           <p className="muted">
@@ -60,7 +61,12 @@ export default function ProfileCard({ ident, fallbackName, location }) {
           {profile.varieties.length === 0 ? <p className="muted">No well-known named varieties were listed. Ask a local seed or stock supplier.</p> : (
             <ul className="bullets">
               {profile.varieties.map(v => (
-                <li key={v.name}><strong>{v.name}</strong>{v.type ? ` (${v.type})` : ''}{v.notes ? `: ${v.notes}` : ''}</li>
+                <li key={v.name}>
+                  <strong>{v.name}</strong>{v.type ? ` (${v.type})` : ''}{v.notes ? `: ${v.notes}` : ''}
+                  {varietyDetails(v).length > 0 && (
+                    <ul className="variety-details">{varietyDetails(v).map(d => <li key={d}>{d}</li>)}</ul>
+                  )}
+                </li>
               ))}
             </ul>
           )}

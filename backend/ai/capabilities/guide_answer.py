@@ -14,6 +14,15 @@ from backend.integrations import bedrock as bedrock_integration
 
 logger = logging.getLogger("proteinai")
 
+# Appended after the original system text, which stays unchanged (see test_prompt_pins.py).
+GUIDE_TOPICS_ADDENDUM = (
+    "\n\nVARIETIES AND GROWING AREAS: If the question is about varieties, where a crop or protein does well, soils or climate, "
+    "name well-known varieties only if you are sure they exist (prefer ones grown in East Africa). For each, say where it usually "
+    "does well, the soil it prefers and what it is best for. Never invent variety names.\n"
+    "NUTRITION: If the question is about nutrition or eating, give protein content only as an approximate range and say it is an "
+    "estimate. Do not claim the food prevents, treats or cures any disease. Say when to ask a doctor, nutritionist or health worker."
+)
+
 
 async def run_guidance(question: str, protein_type: str, location: str, production_stage: str):
     question = clean_text(question, field="Question", max_chars=MAX_QUESTION_CHARS)
@@ -43,7 +52,7 @@ Use accessible language and metric units. Keep the response useful and specific.
         "You are ProteinAI Farmer Guide, an evidence-conscious alternative protein production "
         "assistant for Africa. Be practical, safe and honest about uncertainty. Never recommend "
         "consuming visibly spoiled or potentially contaminated material."
-    ) + GUIDE_SAFETY_ADDENDUM
+    ) + GUIDE_SAFETY_ADDENDUM + GUIDE_TOPICS_ADDENDUM
     try:
         answer = await run_in_threadpool(
             bedrock_integration.call_bedrock, [{"text": prompt}], system_text=system, max_tokens=1300

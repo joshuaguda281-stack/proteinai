@@ -1,5 +1,6 @@
 import { ClaimsPanel, EvidenceNotices } from './TrustBadge'
 import ProfileCard from './ProfileCard'
+import NutritionHealthCard from './NutritionHealthCard'
 import { keyPoints, sortIssues } from '../reportLogic'
 import {
   Activity,
@@ -269,6 +270,7 @@ export default function ResultReport({ result, headingRef, location, proteinName
       </div>
 
       <ProfileCard ident={ident} fallbackName={proteinName} location={location} />
+      <NutritionHealthCard ident={ident} fallbackName={proteinName} />
       <div className="callout callout-lab">
         <FlaskConical size={20} aria-hidden="true" />
         <div>

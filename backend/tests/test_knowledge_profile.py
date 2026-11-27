@@ -7,7 +7,7 @@ from backend.integrations.bedrock import ModelText
 
 REPLY = {
     "overview": "Soybean is a legume grown for protein-rich beans.",
-    "varieties": [{"name": "SC Squire", "type": "medium maturing", "notes": "Suits mid-altitude areas."}, {"name": "", "notes": "dropped"}],
+    "varieties": [{"name": "SC Squire", "type": "medium maturing", "notes": "Suits mid-altitude areas.", "suited_areas": "Western Kenya", "soil": "Loam", "best_for": "Food"}, {"name": "", "notes": "dropped"}],
     "where_it_does_well": {"climate": ["Warm, with about 500 mm of rain in the season."], "regions": ["Western Kenya"]},
     "medium_label": "Soils",
     "medium_advice": ["Well-drained loams with a pH of about 6 to 6.8."],
@@ -18,6 +18,8 @@ REPLY = {
     "common_problems": ["Rust in humid seasons."],
     "uses_and_markets": ["Feed and food."],
     "things_to_verify": ["Do a soil test."],
+    "where_to_get_seed_or_stock": ["Certified seed stockists."],
+    "for_consumers": ["Buy clean, dry beans."],
 }
 
 
@@ -43,6 +45,8 @@ def test_profile_is_returned_and_cleaned(client, monkeypatch):
     d = r.json()
     p = d["profile"]
     assert [v["name"] for v in p["varieties"]] == ["SC Squire"]
+    assert p["varieties"][0]["soil"] == "Loam" and p["varieties"][0]["suited_areas"] == "Western Kenya" and p["varieties"][0]["best_for"] == "Food"
+    assert p["where_to_get_seed_or_stock"] == ["Certified seed stockists."] and p["for_consumers"] == ["Buy clean, dry beans."]
     assert p["regions"] == ["Western Kenya"] and p["medium_label"] == "Soils"
     assert d["capability"] == "knowledge.profile"
     assert all(c["provenance"] == "ai_generated" for c in d["claims"])

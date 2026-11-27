@@ -9,7 +9,8 @@ from backend.ai.validators.safety import redact_in_object
 from backend.core.config import BEDROCK_MODEL_ID
 from backend.core.validation import clean_text
 
-LIST_FIELDS = ("avoid", "growing_practice", "recommendations", "location_advice", "common_problems", "uses_and_markets", "things_to_verify")
+LIST_FIELDS = ("avoid", "growing_practice", "recommendations", "location_advice", "common_problems", "uses_and_markets",
+               "where_to_get_seed_or_stock", "for_consumers", "things_to_verify")
 MEDIUM_LABELS = {"Soils", "Substrate", "Housing and water", "Growing medium"}
 MAX_ITEMS = 8
 
@@ -25,7 +26,10 @@ def normalise_profile(parsed) -> dict | None:
     varieties = []
     for raw in parsed.get("varieties") if isinstance(parsed.get("varieties"), list) else []:
         if isinstance(raw, dict) and _text(raw.get("name")):
-            varieties.append({"name": _text(raw["name"])[:120], "type": _text(raw.get("type"))[:120], "notes": _text(raw.get("notes"))[:400]})
+            varieties.append({
+                "name": _text(raw["name"])[:120], "type": _text(raw.get("type"))[:120], "notes": _text(raw.get("notes"))[:400],
+                "suited_areas": _text(raw.get("suited_areas"))[:300], "soil": _text(raw.get("soil"))[:300], "best_for": _text(raw.get("best_for"))[:200],
+            })
     label = _text(parsed.get("medium_label"))
     profile = {
         "overview": _text(parsed.get("overview"))[:800],

@@ -2426,3 +2426,52 @@ input[type='number']:focus {
 .hero-band.hero-slim {
   height: 96px;
 }
+
+/* Nutrition card */
+.protein-hero {
+  margin: 10px 0 14px;
+  padding: 14px 18px;
+  background: var(--leaf-50);
+  border: 2px solid var(--leaf-300);
+  border-radius: var(--radius-sm);
+}
+.protein-value {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--forest-800);
+}
+.protein-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.nutrition-table td,
+.nutrition-table th {
+  text-align: left;
+}
+.nutrition-table {
+  display: table;
+  margin: 10px 0;
+}
+.health-worker {
+  margin-top: 14px;
+}
+.health-worker .bullets {
+  margin: 6px 0;
+}
+.variety-details {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+.learn-card {
+  margin-top: 24px;
+}
+.learn-card .report-section {
+  margin-top: 18px;
+}

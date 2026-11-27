@@ -23,9 +23,32 @@ export function profileSections(profile) {
     ['Advice for your location', profile.location_advice, true],
     ['Common problems', profile.common_problems],
     ['Uses and markets', profile.uses_and_markets],
+    ['Where to get seed or stock', profile.where_to_get_seed_or_stock],
+    ['For buyers and home cooks', profile.for_consumers],
     ['Check locally before you commit', profile.things_to_verify, true],
   ]
   return list
     .filter(([, items]) => Array.isArray(items) && items.length > 0)
     .map(([title, items, important]) => ({ title, items, important: Boolean(important) }))
+}
+
+// One line of detail for a variety: where it does well, its soil and what it is best for. Empty parts are left out.
+export function varietyDetails(v) {
+  return [
+    v?.suited_areas && `Does well: ${v.suited_areas}`,
+    v?.soil && `Soil: ${v.soil}`,
+    v?.best_for && `Best for: ${v.best_for}`,
+  ].filter(Boolean)
+}
+
+// Range text such as "35-40%". Equal ends show one number.
+export function percentRange(range) {
+  if (!range) return null
+  const fmt = n => (Number.isInteger(n) ? String(n) : n.toFixed(1))
+  return range.low === range.high ? `${fmt(range.low)}%` : `${fmt(range.low)}-${fmt(range.high)}%`
+}
+
+const BASIS_WORDS = { fresh_weight: 'fresh weight', dry_matter: 'dry weight', as_sold: 'weight as sold', unspecified: 'weight (basis not stated)' }
+export function basisText(basis) {
+  return BASIS_WORDS[basis] ?? BASIS_WORDS.unspecified
 }

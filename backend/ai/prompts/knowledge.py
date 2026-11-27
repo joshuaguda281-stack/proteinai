@@ -8,8 +8,11 @@ Return ONLY valid JSON with exactly this structure:
 {
   "overview": "Two or three plain sentences: what it is and why farmers grow or raise it.",
   "varieties": [
-    {"name": "A well-known variety, cultivar, breed or strain.", "type": "short label, for example early maturing or high yielding",
-     "notes": "What makes it different and what it suits."}
+    {"name": "A well-known variety, cultivar, breed or strain.", "type": "short label, for example early maturing or grain type",
+     "notes": "What makes it different and what it suits.",
+     "suited_areas": "Where it usually does well, in words, for example mid-altitude areas with reliable rain.",
+     "soil": "The soil or growing medium it prefers, in words.",
+     "best_for": "What it is mainly grown for, for example food, animal feed, oil or processing."}
   ],
   "where_it_does_well": {
     "climate": ["Temperature, rainfall, altitude or humidity conditions it usually prefers."],
@@ -23,10 +26,12 @@ Return ONLY valid JSON with exactly this structure:
   "location_advice": ["Advice for the location the farmer gave. If no location was given, say what to check for any location."],
   "common_problems": ["Typical pests, diseases, storage or market problems, in words."],
   "uses_and_markets": ["How it is used and sold."],
+  "where_to_get_seed_or_stock": ["What kind of supplier to buy certified seed, spawn, starter stock or cultures from. Types of supplier, not company names."],
+  "for_consumers": ["What a buyer or home cook should know: how it is sold, how to choose good quality, how to store it."],
   "things_to_verify": ["What to confirm locally with an extension officer, a soil test or a seed supplier before committing land or money."]
 }
 RULES
-- Give 3 to 6 varieties when well-known ones exist. If you are not sure a variety exists, leave it out. Never invent variety
+- Give 3 to 6 varieties when well-known ones exist, preferring varieties grown in East Africa. If you are not sure a variety exists, leave it out. Never invent variety
   names. If there are no named varieties, return an empty list and say so in the overview.
 - Numbers are allowed only for general ranges such as pH, rainfall, temperature or altitude. Mark them as approximate with
   "about" or "roughly". Do not give prices, yields, profits, costs, dates or doses.

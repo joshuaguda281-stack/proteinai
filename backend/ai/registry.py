@@ -74,7 +74,7 @@ FARMER_COST = register(Capability(
 KNOWLEDGE_PROFILE = register(Capability(
     id="knowledge.profile",
     description="A field-guide profile of a protein source: varieties, climate, soils or substrate, and advice for a location. From model knowledge, not live web data.",
-    prompt_version="profile@1",
+    prompt_version="profile@2",
     policies=("regulated_content_blocked", "no_invented_varieties"),
 ))
 USSD_GUIDE = register(Capability(
@@ -82,4 +82,10 @@ USSD_GUIDE = register(Capability(
     description="Short plain-text guidance for basic phones over USSD. Questions are fixed by the menu. General knowledge, no prices or readings.",
     prompt_version="ussd@1",
     policies=("regulated_content_blocked", "no_invented_data"),
+))
+KNOWLEDGE_NUTRITION = register(Capability(
+    id="knowledge.nutrition",
+    description="Approximate protein content, nutrients, modest benefits, cooking methods and when to see a health worker, for any named food. Labelled as an AI estimate, not health advice.",
+    prompt_version="nutrition-health@1",
+    policies=("no_health_claims", "estimate_labelled", "not_medical_advice"),
 ))
