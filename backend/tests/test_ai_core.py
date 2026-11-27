@@ -322,3 +322,9 @@ def test_refresh_and_logout_are_not_rate_limited_so_shared_networks_cannot_lock_
         app_client.post("/api/v1/auth/refresh")  # fails or succeeds, but is never answered with 429
     codes = {app_client.post("/api/v1/auth/refresh").status_code for _ in range(5)} | {app_client.post("/api/v1/auth/logout").status_code for _ in range(5)}
     assert 429 not in codes
+
+
+def test_number_guard_ignores_thousands_separators():
+    assert numbers_in("KES 33,500 and 1,250.50") == {"33500", "1250.5"}
+    assert unsupported_numbers("Total cost is KES 33,500.", "Total cost: 33500.00 KES") == set()
+    assert unsupported_numbers("Costs fall by 15 percent", "Total cost: 33500") == {"15"}

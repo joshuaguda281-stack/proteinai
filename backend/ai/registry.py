@@ -58,3 +58,16 @@ CONSUMER_RECIPE = register(Capability(
     prompt_version="recipe@1",
     policies=("no_health_claims", "safety_notes_required"),
 ))
+
+FARMER_PLAN = register(Capability(
+    id="farmer.plan",
+    description="Suggest priorities and considerations for dividing a farm between enterprises. A calculator sets the areas.",
+    prompt_version="plan@1",
+    policies=("no_invented_numbers", "regulated_content_blocked"),
+))
+FARMER_COST = register(Capability(
+    id="farmer.cost",
+    description="Explain a cost and profit calculation using only the numbers the calculator produced.",
+    prompt_version="cost@1",
+    policies=("no_invented_numbers",),
+))

@@ -6,3 +6,4 @@ from backend.domains.identity.models import AuditLog, Farm, FarmerProfile, Refre
 from backend.domains.knowledge.models import Source  # noqa: F401
 from backend.domains.production.models import ProductionProfile  # noqa: F401
 from backend.domains.marketplace.models import Enquiry, EnquiryMessage, Listing  # noqa: F401
+from backend.domains.planning.models import FarmPlan, PlanAllocation  # noqa: F401

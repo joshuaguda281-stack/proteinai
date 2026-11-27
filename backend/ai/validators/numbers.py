@@ -16,8 +16,12 @@ def _norm(token: str) -> str:
     return token
 
 
+_THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+
+
 def numbers_in(text: str) -> set[str]:
-    return {_norm(m) for m in _NUMBER.findall(text or "")}
+    """The numbers in a text. "1,250.50" and "1250.50" are the same number."""
+    return {_norm(m) for m in _NUMBER.findall(_THOUSANDS.sub("", text or ""))}
 
 
 def unsupported_numbers(claim_text: str, *supporting_texts: str) -> set[str]:

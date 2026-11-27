@@ -640,7 +640,7 @@ Every AI endpoint returns the same envelope, so the interface can render any cap
 | **AI: market** | `POST /ai/market/summary`, `/ai/market/forecast`, `/ai/market/opportunities`, `/ai/market/updates` | 4 |
 | AI feedback | `POST /ai/runs/{id}/feedback` | 2 |
 | Cycles and logs | `/cycles`, `/cycles/{id}/logs`, `/costs`, `/harvests`, `/storage-lots` | 2 |
-| Farm plans | `/farm-plans`, `/farm-plans/{id}/allocations` | 2 |
+| Farm plans | `/farm-plans`, `/farm-plans/allocate`, `/farm-plans/{id}/allocations/{allocation_id}/assumptions` (built; the AI endpoints are `/ai/farmer/plan` and `/ai/farmer/cost`) | 2 |
 | Monitoring | `/devices`, `/readings` (manual entry, CSV upload, later device ingest), `/alerts` | 2 (manual), 5 (devices) |
 | Products and nutrition | `/products`, `/products/{id}/nutrition`, `/products/{id}/origin`, `/recipes` | 3 |
 | Marketplace | `/listings`, `/listings/{id}/enquiries`, `/enquiries/{id}/messages` | 3 |

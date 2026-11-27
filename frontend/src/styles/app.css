@@ -2298,3 +2298,16 @@ input[type='number']:focus {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Farm plans */
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; margin: 0.5rem 0; }
+.row > input, .row > select { flex: 1 1 8rem; min-width: 0; }
+.stats { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0; }
+.stats dt { color: var(--muted, #5b6b61); }
+.stats dd { margin: 0; font-weight: 600; }
+.table { border-collapse: collapse; width: 100%; font-size: 0.85rem; overflow-x: auto; display: block; }
+.table th, .table td { border: 1px solid #dfe6de; padding: 0.3rem 0.5rem; text-align: right; }
+.table caption { text-align: left; padding: 0.4rem 0; color: #5b6b61; }
+.plan-row { border-top: 1px solid #e5eae3; padding-top: 0.75rem; margin-top: 0.75rem; }
+.plain-list { list-style: none; padding: 0; }
+.plain-list li { padding: 0.35rem 0; }

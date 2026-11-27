@@ -18,6 +18,7 @@ import {
   Sprout,
   Waves,
   Wheat,
+  ClipboardList,
 } from 'lucide-react'
 import VisionPanel from './components/VisionPanel'
 import GuidePanel from './components/GuidePanel'
@@ -28,6 +29,7 @@ import { useAuth } from './auth/AuthContext'
 import { useT } from './i18n'
 import DashboardPanel from './components/DashboardPanel'
 import ShopPanel from './components/ShopPanel'
+import PlansPanel from './components/PlansPanel'
 import { DEFAULT_ROUTE, parseRoute, routeHref } from './router'
 
 // Navigation entries. Labels come from src/locales so the menu can be translated.
@@ -36,6 +38,7 @@ const VIEWS = [
   { id: 'guide', labelKey: 'nav.guide', Icon: Sprout },
   { id: 'shop', labelKey: 'nav.shop', Icon: Store },
   { id: 'dashboard', labelKey: 'nav.dashboard', Icon: LayoutDashboard },
+  { id: 'plans', labelKey: 'nav.plans', Icon: ClipboardList, farmerOnly: true },
 ]
 
 const CATEGORY_TILES = [
@@ -158,7 +161,7 @@ export default function App() {
 
           <nav aria-label={t('nav.main')}>
             <ul className="nav">
-              {VIEWS.map(({ id, labelKey, Icon }) => (
+              {VIEWS.filter(v => !v.farmerOnly || user?.role === 'farmer' || user?.role === 'admin').map(({ id, labelKey, Icon }) => (
                 <li key={id}>
                   <a href={routeHref(id)} className={route === id ? 'nav-link active' : 'nav-link'} aria-current={route === id ? 'page' : undefined}>
                     <Icon size={17} aria-hidden="true" />
@@ -236,6 +239,7 @@ export default function App() {
         {route === 'shop' && <ShopPanel listingId={location_.param} />}
         {route === 'dashboard' && <DashboardPanel />}
         {route === 'farm' && <FarmPanel />}
+        {route === 'plans' && <PlansPanel planId={location_.param} />}
         {route === 'account' && <AccountPanel onDone={goToAfterAccount} />}
         {route === 'about' && <About />}
 

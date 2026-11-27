@@ -16,6 +16,9 @@ The full design, data model and roadmap are in **[architecture.md](architecture.
   protein information, nutritional benefits, an AI recipe, and a way to message the farmer. Messages go through the platform,
   so email and phone stay private unless the farmer chooses to share an email.
 - **Dashboards**: farmers manage listings and see enquiries. Consumers see their conversations. Both link to the analysis tools.
+- **Farm plans (farmers)**: split your land (for example 20 acres) between enterprises by priority, keep a reserve for paths and water,
+  enter your own costs, yield and price, and see cost, margin, break-even and a price/yield sensitivity table.
+  Areas and money are calculated, never written by the AI. The AI suggests priorities and explains the results.
 - **Trust labels** on every AI answer: verified, seen in the photo, reported by you, calculated, AI suggestion, demo.
 - **Reference data**: Kenya, its 47 counties, units, a starter protein list, and starter production profiles (structure only).
 
@@ -136,7 +139,8 @@ Original endpoints (unchanged request fields; responses only gained fields):
 
 New under `/api/v1` (interactive docs at `/docs`): `auth/register|login|refresh|logout|me`, `farmers/me`, `farms`,
 `countries`, `regions`, `units`, `currencies`, `proteins`, `production-profiles`, `sources`, `listings`,
-`listings/{id}/enquiries`, `enquiries`, `dashboard`, `proteins/{slug}/nutrition`, `ai/consumer/nutrition`, `ai/consumer/recipe`.
+`listings/{id}/enquiries`, `enquiries`, `dashboard`, `proteins/{slug}/nutrition`, `ai/consumer/nutrition`, `ai/consumer/recipe`,
+`farm-plans`, `farm-plans/allocate`, `farm-plans/{id}/allocations/{allocation_id}/assumptions`, `ai/farmer/plan`, `ai/farmer/cost`.
 
 AI responses include `run_id`, `capability`, `claims` (each with a trust label), `evidence` and `flags`.
 
