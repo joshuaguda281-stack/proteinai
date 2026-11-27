@@ -1,5 +1,6 @@
 import { ClaimsPanel, EvidenceNotices } from './TrustBadge'
 import ProfileCard from './ProfileCard'
+import { keyPoints, sortIssues } from '../reportLogic'
 import {
   Activity,
   CircleAlert,
@@ -77,6 +78,52 @@ function Section({ title, Icon, children, tone }) {
   )
 }
 
+const LEVEL_TEXT = {
+  High: 'High concern found',
+  Moderate: 'Moderate concern found',
+  Low: 'Low concern found',
+  Unclear: 'Unclear concern found',
+}
+
+// A short summary at the top: the most serious concern, what to do first, and when to get an expert.
+function KeyPoints({ points }) {
+  const tone = points.level ? points.level.toLowerCase() : 'none'
+  const LevelIcon = points.level ? CONCERN_ICON[points.level] ?? CircleAlert : CheckCircle2
+  return (
+    <section className={`key-points key-${tone}`} aria-labelledby="key-points-title">
+      <h4 id="key-points-title">Key points to consider</h4>
+      <ul>
+        <li className="key-level">
+          <LevelIcon size={20} aria-hidden="true" />
+          <span>
+            <strong>{points.level ? LEVEL_TEXT[points.level] : 'No clear concern found'}</strong>
+            {points.count > 1 && ` (${points.count} concerns, most serious first below)`}
+            {!points.level && '. This does not prove the sample is safe.'}
+          </span>
+        </li>
+        {points.firstStep && (
+          <li>
+            <Sprout size={20} aria-hidden="true" />
+            <span><strong>Do this first:</strong> {points.firstStep}</span>
+          </li>
+        )}
+        {points.needsExpert && (
+          <li className="key-expert">
+            <FlaskConical size={20} aria-hidden="true" />
+            <span><strong>Get an expert or laboratory to confirm before you sell, eat or treat.</strong></span>
+          </li>
+        )}
+        {points.uncertainId && (
+          <li>
+            <Info size={20} aria-hidden="true" />
+            <span><strong>The identification is uncertain.</strong> Check the name before relying on this report.</span>
+          </li>
+        )}
+      </ul>
+    </section>
+  )
+}
+
 export default function ResultReport({ result, headingRef, location, proteinName }) {
   const analysis = result?.analysis
   if (!analysis) return null
@@ -84,7 +131,8 @@ export default function ResultReport({ result, headingRef, location, proteinName
   const mode = analysis.input_mode ?? result.input_mode ?? 'image_only'
   const basis = MODE_BASIS[mode] ?? MODE_BASIS.image_only
   const ident = analysis.identification ?? {}
-  const issues = analysis.potential_issues ?? []
+  const issues = sortIssues(analysis.potential_issues)
+  const points = keyPoints(analysis)
   const showSeen = mode !== 'text_only'
   const showReported = mode !== 'image_only'
   const evidenceLabel = mode === 'text_only' ? 'Reported by you' : mode === 'image_only' ? 'Seen in the photo' : 'Evidence'
@@ -136,6 +184,7 @@ export default function ResultReport({ result, headingRef, location, proteinName
         </div>
         <ConfidenceMeter level={ident.confidence || 'Low'} label="identification confidence" />
       </div>
+      <KeyPoints points={points} />
       {ident.reasoning && <p className="reasoning">{ident.reasoning}</p>}
 
       {(showSeen || showReported) && (

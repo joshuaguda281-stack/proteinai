@@ -164,7 +164,7 @@ button {
   font-weight: 700;
 }
 .brand-tag {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--leaf-300);
@@ -282,7 +282,7 @@ button {
   text-align: center;
 }
 .small-label {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1130,7 +1130,7 @@ pre.guidance {
   animation: rise 0.5s ease both;
 }
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1178,7 +1178,7 @@ pre.guidance {
 }
 .hero-side-title {
   margin-bottom: 12px;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1370,7 +1370,7 @@ pre.guidance {
   border-radius: 8px;
 }
 .ghost-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1593,7 +1593,7 @@ a.btn,
   padding: 2px 9px;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
@@ -2311,3 +2311,118 @@ input[type='number']:focus {
 .plan-row { border-top: 1px solid #e5eae3; padding-top: 0.75rem; margin-top: 0.75rem; }
 .plain-list { list-style: none; padding: 0; }
 .plain-list li { padding: 0.35rem 0; }
+
+/* ---- Readability and highlighting ---- */
+/* When a page opens, its first heading lands below the sticky header instead of behind it. */
+#main {
+  scroll-margin-top: 84px;
+}
+@media (max-width: 720px) {
+  #main {
+    scroll-margin-top: 128px;
+  }
+}
+
+/* Key points: the summary at the top of every report. Words and icons carry the meaning, colour only supports it. */
+.key-points {
+  margin: 4px 0;
+  padding: 16px 18px;
+  border: 2px solid var(--leaf-300);
+  border-left-width: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--leaf-50);
+}
+.key-points h4 {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--forest-900);
+}
+.key-points ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.key-points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.key-points li > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--green-600);
+}
+.key-points.key-high {
+  border-color: var(--red-line);
+  border-left-color: var(--red-ink);
+  background: var(--red-bg);
+}
+.key-points.key-high .key-level,
+.key-points.key-high .key-level svg,
+.key-points .key-expert,
+.key-points .key-expert svg {
+  color: var(--red-ink);
+}
+.key-points.key-moderate {
+  border-color: var(--amber-line);
+  border-left-color: var(--amber-ink);
+  background: var(--amber-bg);
+}
+.key-points.key-moderate .key-level,
+.key-points.key-moderate .key-level svg {
+  color: var(--amber-ink);
+}
+
+/* High-concern issues stand out from the rest. */
+.issue-card.concern-high {
+  background: #fff7f7;
+  box-shadow: 0 0 0 1px var(--red-line);
+}
+.issue-card.concern-high h5 {
+  color: var(--red-ink);
+}
+
+/* Field guide: clear headings and blocks instead of one long list. */
+.profile-subtitle,
+.profile-block h5 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 6px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--forest-800);
+}
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.profile-block {
+  padding: 4px 14px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.profile-block h5 {
+  margin-top: 10px;
+}
+.profile-block.important {
+  grid-column: 1 / -1;
+  background: var(--amber-bg);
+  border: 2px solid var(--amber-line);
+}
+.profile-block.important h5,
+.profile-block.important h5 svg {
+  color: var(--amber-ink);
+}
+
+/* Pages other than the home page: no large introduction, just the band the cards sit on. */
+.hero-band.hero-slim {
+  height: 96px;
+}

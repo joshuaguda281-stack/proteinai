@@ -10,7 +10,7 @@ export function profileRequest(ident, fallbackName, location) {
   return body
 }
 
-// The profile as ordered sections. Empty sections are left out.
+// The profile as ordered sections. Empty sections are left out. `important` sections are highlighted on screen.
 export function profileSections(profile) {
   if (!profile) return []
   const list = [
@@ -20,10 +20,12 @@ export function profileSections(profile) {
     ['Where it does poorly', profile.avoid],
     ['Growing practice', profile.growing_practice],
     ['Recommendations', profile.recommendations],
-    ['Advice for your location', profile.location_advice],
+    ['Advice for your location', profile.location_advice, true],
     ['Common problems', profile.common_problems],
     ['Uses and markets', profile.uses_and_markets],
-    ['Check locally before you commit', profile.things_to_verify],
+    ['Check locally before you commit', profile.things_to_verify, true],
   ]
-  return list.filter(([, items]) => Array.isArray(items) && items.length > 0).map(([title, items]) => ({ title, items }))
+  return list
+    .filter(([, items]) => Array.isArray(items) && items.length > 0)
+    .map(([title, items, important]) => ({ title, items, important: Boolean(important) }))
 }

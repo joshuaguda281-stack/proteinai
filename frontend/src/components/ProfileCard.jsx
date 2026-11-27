@@ -56,7 +56,7 @@ export default function ProfileCard({ ident, fallbackName, location }) {
         <div aria-live="polite">
           <TrustBadge label="ai_generated" />
           {profile.overview && <p>{profile.overview}</p>}
-          <h5>Varieties</h5>
+          <h5 className="profile-subtitle">Varieties</h5>
           {profile.varieties.length === 0 ? <p className="muted">No well-known named varieties were listed. Ask a local seed or stock supplier.</p> : (
             <ul className="bullets">
               {profile.varieties.map(v => (
@@ -64,12 +64,14 @@ export default function ProfileCard({ ident, fallbackName, location }) {
               ))}
             </ul>
           )}
-          {profileSections(profile).map(({ title, items }) => (
-            <div key={title}>
-              <h5>{title}</h5>
-              <ul className="bullets">{items.map((item, i) => <li key={i}>{item}</li>)}</ul>
-            </div>
-          ))}
+          <div className="profile-grid">
+            {profileSections(profile).map(({ title, items, important }) => (
+              <div key={title} className={important ? 'profile-block important' : 'profile-block'}>
+                <h5>{important && <ShieldAlert size={16} aria-hidden="true" />} {title}</h5>
+                <ul className="bullets">{items.map((item, i) => <li key={i}>{item}</li>)}</ul>
+              </div>
+            ))}
+          </div>
           <div className="callout callout-warn">
             <ShieldAlert size={18} aria-hidden="true" />
             <p>

@@ -119,7 +119,9 @@ export default function App() {
       firstRender.current = false
       return
     }
-    mainRef.current?.focus({ preventScroll: false })
+    // Start each page at the top so its heading is visible, then move focus without scrolling.
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
+    mainRef.current?.focus({ preventScroll: true })
   }, [location_.name, location_.param])
 
   const goToAfterAccount = role => {
@@ -183,7 +185,9 @@ export default function App() {
         </div>
       </header>
 
-      <section className="hero-band" aria-labelledby="hero-title">
+      {/* The full introduction only on the home page. Other pages get a slim band so their content is visible straight away. */}
+      {route !== 'analyse' && <div className="hero-band hero-slim" aria-hidden="true" />}
+      <section className="hero-band" aria-labelledby="hero-title" hidden={route !== 'analyse'}>
         <div className="hero-inner">
           <div className="hero-copy">
             <p className="eyebrow eyebrow-light">Alternative protein intelligence</p>

@@ -18,3 +18,8 @@ test('sections skip empty lists and use the medium label', () => {
   assert.deepEqual(s.map(x => x.title), ['Substrate', 'Recommendations'])
   assert.deepEqual(profileSections(null), [])
 })
+
+test('location advice and checks are marked important', () => {
+  const s = profileSections({ location_advice: ['a'], things_to_verify: ['b'], recommendations: ['c'] })
+  assert.deepEqual(s.map(x => [x.title, x.important]), [['Recommendations', false], ['Advice for your location', true], ['Check locally before you commit', true]])
+})
