@@ -147,6 +147,27 @@ New under `/api/v1` (interactive docs at `/docs`): `auth/register|login|refresh|
 
 AI responses include `run_id`, `capability`, `claims` (each with a trust label), `evidence` and `flags`.
 
+## USSD (basic phones)
+
+`POST /api/ussd` is the Africa's Talking USSD callback. It reads the form fields `sessionId`, `serviceCode`, `phoneNumber` and `text`
+and replies in plain text that starts with `CON ` (session continues) or `END ` (session ends). Menu: 1 Crop guidance, 2 Market prices,
+3 Production costs, 4 Farm progress, 5 Greenhouse advice, 6 Harvest and storage, 0 Exit. In any sub-menu, `0` goes back and `00` returns to the main menu.
+
+- **No invented data.** Market prices, production costs, farm progress and greenhouse readings have no data source yet, so those screens say so.
+  Guidance (crop, greenhouse, harvest and storage) comes from the existing Bedrock integration with fixed questions, no numbers, and doses withheld.
+  It is general AI advice, ends with "Confirm with an extension officer", and is cached for 24 hours.
+- **Protection.** The callback is not signed by Africa's Talking, so set `USSD_CALLBACK_SECRET` and use `https://HOST/api/ussd?token=SECRET`
+  as the callback URL (production refuses to start without it). Also available: a service-code check, an IP allow-list, input validation,
+  per-phone and global rate limits, and separate limits for AI calls. The access log contains the URL, so treat the token as a secret and rotate it if logs are shared.
+- **Sessions** are held in memory (one server process, lost on restart, 5 minute idle expiry, 20000 sessions). After a restart or expiry the caller sees
+  "Expired" and the main menu. For several workers use a shared store (Redis or DynamoDB) behind the same four methods in `domains/ussd/session.py`.
+- **Limits.** Replies are at most `USSD_MAX_CHARS` (160) characters. Long answers are split into pages ("1. More").
+- **Try it locally:** `curl -X POST 'http://localhost:8010/api/ussd?token=SECRET' -d 'sessionId=a1' -d 'serviceCode=*384*1#' -d 'phoneNumber=+254712345678' -d 'text='`
+  then repeat with `text=1`, `text=1*3`, and so on (the whole path joined with `*`). For the Africa's Talking sandbox you need a public HTTPS URL for the callback.
+- **Sandbox setup, step by step:** see [docs/USSD_SANDBOX.md](docs/USSD_SANDBOX.md). Settings are in `.env.example`.
+- **Moving to real phones in Kenya** (codes, costs, approvals, consent, test plan): see [docs/USSD_LIVE_PILOT.md](docs/USSD_LIVE_PILOT.md).
+- Not yet built: Swahili, SMS follow-up, linking a phone number to a farmer account, and free-text questions.
+
 ## Nutrition values: estimates and verified values
 
 By default a protein's nutrition comes from the AI as a **labelled estimate** (a range, with the weight basis stated, for example

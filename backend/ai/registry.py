@@ -77,3 +77,9 @@ KNOWLEDGE_PROFILE = register(Capability(
     prompt_version="profile@1",
     policies=("regulated_content_blocked", "no_invented_varieties"),
 ))
+USSD_GUIDE = register(Capability(
+    id="ussd.guide",
+    description="Short plain-text guidance for basic phones over USSD. Questions are fixed by the menu. General knowledge, no prices or readings.",
+    prompt_version="ussd@1",
+    policies=("regulated_content_blocked", "no_invented_data"),
+))

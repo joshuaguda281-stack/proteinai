@@ -50,6 +50,8 @@ def jwt_secret() -> str:
 def check_security_config() -> None:
     """Called at start-up so a bad production configuration stops the app instead of running insecurely."""
     jwt_secret()
+    if config.IS_PRODUCTION and config.USSD_ENABLED and not config.USSD_CALLBACK_SECRET:
+        raise RuntimeError("USSD_ENABLED is on in production but USSD_CALLBACK_SECRET is not set.")
 
 
 # ---- passwords ----

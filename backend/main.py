@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.api import legacy
+from backend.api import legacy, ussd
 from backend.api import v1
 from backend.core import config
 from backend.core.config import CORS_ORIGINS, FRONTEND_DIST
@@ -81,6 +81,7 @@ def create_app() -> FastAPI:
     app.include_router(legacy.router, prefix="/api")
     app.include_router(legacy.router, prefix="/api/v1", include_in_schema=False)
     app.include_router(v1.router, prefix="/api/v1")
+    app.include_router(ussd.router, prefix="/api")
 
     if (FRONTEND_DIST / "index.html").exists():
 

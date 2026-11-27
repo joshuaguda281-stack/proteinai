@@ -50,3 +50,22 @@ AI_LIMIT_ANON_PER_DAY = _int("AI_LIMIT_ANON_PER_DAY", 300)
 AI_LIMIT_USER_PER_MIN = _int("AI_LIMIT_USER_PER_MIN", 60)
 AI_LIMIT_USER_PER_DAY = _int("AI_LIMIT_USER_PER_DAY", 1000)
 AUTH_LIMIT_PER_MIN = _int("AUTH_LIMIT_PER_MIN", 30)
+
+# USSD (Africa's Talking callback). Off by default in production: turn it on only with a callback secret.
+USSD_ENABLED = _bool("USSD_ENABLED", not IS_PRODUCTION)
+USSD_SERVICE_CODE = os.getenv("USSD_SERVICE_CODE", "").strip()  # one code, or several separated by commas. When set, any other code is refused
+USSD_CALLBACK_SECRET = os.getenv("USSD_CALLBACK_SECRET", "").strip()  # sent by the gateway as ?token=...
+USSD_ALLOWED_IPS = [ip.strip() for ip in os.getenv("USSD_ALLOWED_IPS", "").split(",") if ip.strip()]  # empty = any
+USSD_MAX_CHARS = _int("USSD_MAX_CHARS", 160)  # whole message, including "CON ". Networks allow 160 to 182.
+USSD_SESSION_TTL_SECONDS = _int("USSD_SESSION_TTL_SECONDS", 300)
+USSD_MAX_SESSIONS = _int("USSD_MAX_SESSIONS", 20000)
+USSD_AI_TIMEOUT_SECONDS = _int("USSD_AI_TIMEOUT_SECONDS", 8)
+USSD_CACHE_SECONDS = _int("USSD_CACHE_SECONDS", 86400)
+USSD_LIMIT_PHONE_PER_MIN = _int("USSD_LIMIT_PHONE_PER_MIN", 30)
+USSD_LIMIT_PHONE_PER_DAY = _int("USSD_LIMIT_PHONE_PER_DAY", 500)
+USSD_LIMIT_ALL_PER_MIN = _int("USSD_LIMIT_ALL_PER_MIN", 1200)
+USSD_LIMIT_ALL_PER_DAY = _int("USSD_LIMIT_ALL_PER_DAY", 100000)
+USSD_AI_LIMIT_PHONE_PER_MIN = _int("USSD_AI_LIMIT_PHONE_PER_MIN", 5)
+USSD_AI_LIMIT_PHONE_PER_DAY = _int("USSD_AI_LIMIT_PHONE_PER_DAY", 40)
+USSD_AI_LIMIT_ALL_PER_MIN = _int("USSD_AI_LIMIT_ALL_PER_MIN", 60)
+USSD_AI_LIMIT_ALL_PER_DAY = _int("USSD_AI_LIMIT_ALL_PER_DAY", 3000)
