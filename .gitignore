@@ -40,3 +40,9 @@ data/
 *.db
 *.db-wal
 *.db-shm
+# Presentation files (slides, decks)
+presentation/
+*.pptx
+*.ppt
+*.key.pdf
+ProteinAI_*.pdf
